@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dr. Rabia Majeed &amp; Dr. Ali Raza — A Celebration of Love &amp; Togetherness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #2a382b;
+      --ink-soft: #4a594b;
+      --gold: #a6823b;
+      --gold-light: #dfbe78;
+      --cream: #f8f2e4;
+      --ease-door: cubic-bezier(0.62, 0.04, 0.32, 1);
+      --ease-drape: cubic-bezier(0.45, 0.05, 0.25, 1);
+      --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: #0d100e;
+      color: var(--ink);
+      font-family: 'Playfair Display', Georgia, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .stage-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 932px;
+      overflow-y: hidden;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      scrollbar-width: none;
+      background: #e9dec7;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .stage-shell.opened {
+      overflow-y: auto;
+    }
+
+    .stage-shell::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hero-screen {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      min-height: 660px;
+      scroll-snap-align: start;
+      overflow: hidden;
+    }
+
+    /* Top-right circular audio & replay controls */
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 201px));
+      z-index: 95;
+      display: flex;
+      gap: 8px;
+    }
+
+    .round-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 250, 238, 0.28);
+      background: rgba(46, 59, 47, 0.74);
+      backdrop-filter: blur(6px);
+      color: #f4ebd8;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .round-btn:hover {
+      transform: scale(1.06);
+      background: rgba(62, 78, 63, 0.92);
+    }
+
+    /* ================= LAYER 1: 3D COURTYARD BACKDROP & TEXT ================= */
+    .courtyard-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .courtyard-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .invitation-copy {
+      position: relative;
+      z-index: 12;
+      height: 100%;
+      padding: 16px 26px 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1s var(--ease-reveal) 0.55s, transform 1s var(--ease-reveal) 0.55s;
+      pointer-events: none;
+    }
+
+    .stage-shell.opened .invitation-copy {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .bismillah-img {
+      width: auto;
+      max-width: 148px;
+      height: 62px;
+      object-fit: contain;
+      display: block;
+      margin: -22px auto 26px;
+      mix-blend-mode: multiply;
+      filter: contrast(1.08) saturate(0.95);
+    }
+
+    .arabic-ayah-wrap {
+      padding: 0 10px 3px;
+      margin-bottom: 8px;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .arabic-ayah {
+      font-family: 'Amiri', serif;
+      font-size: clamp(22px, 5.6vw, 25.5px);
+      line-height: 1.06;
+      color: #6d4f18;
+      direction: rtl;
+    }
+
+    .ayah-translation {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(11px, 2.8vw, 12px);
+      line-height: 1.24;
+      color: #485649;
+      margin-top: 0;
+    }
+
+    .ayah-ref {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #7c5c22;
+      margin-top: 2px;
+    }
+
+    .celebration-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(15px, 3.9vw, 18px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #6b4d16;
+      margin: 1px 0 4px;
+    }
+
+    .message-block {
+      max-width: 312px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(13.8px, 3.5vw, 16px);
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .ornate-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 135px;
+      margin: 6px auto 5px;
+    }
+
+    .ornate-rule::before,
+    .ornate-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .ornate-diamond {
+      width: 5.5px;
+      height: 5.5px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .couple-block {
+      font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+      color: #243326;
+      text-transform: uppercase;
+    }
+
+    .couple-first,
+    .couple-second {
+      display: block;
+      font-size: clamp(18px, 4.6vw, 21.5px);
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      line-height: 1.16;
+    }
+
+    .couple-second {
+      transform: translateY(-3px);
+    }
+
+    .couple-and {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(15px, 3.9vw, 18px);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #4f5e50;
+      line-height: 1;
+      margin: 1px 0 0;
+      text-transform: none;
+    }
+
+    .scroll-prompt {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(248, 242, 228, 0.9);
+      border: 1px solid rgba(166, 130, 59, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      color: var(--ink);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s ease 1.15s;
+    }
+
+    .stage-shell.opened .scroll-prompt {
+      opacity: 1;
+      pointer-events: auto;
+      animation: gentleFloat 2.2s ease-in-out infinite 1.4s;
+    }
+
+    .scroll-prompt span {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 5px); }
+    }
+
+    /* ================= LAYER 2: 3D PARTING CURTAINS ================= */
+    .drapes-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .drape-half {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      transition: transform 1.3s var(--ease-drape) 0.2s, opacity 0.9s ease 0.35s;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.24));
+    }
+
+    .drape-img {
+      width: 200%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      display: block;
+    }
+
+    .drape-right .drape-img {
+      margin-left: -100%;
+    }
+
+    .stage-shell.opened .drape-left {
+      transform: translateX(-110%) rotate(-8deg);
+      opacity: 0;
+    }
+
+    .stage-shell.opened .drape-right {
+      transform: translateX(110%) rotate(8deg);
+      opacity: 0;
+    }
+
+    /* ================= LAYER 3: 3D SAGE BOTANICAL DOOR & PNG PLAQUE ================= */
+    .sage-cover-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      pointer-events: none;
+    }
+
+    .sage-half {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      transition: transform 1.15s var(--ease-door);
+    }
+
+    .sage-img {
+      width: 200%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.09);
+      transform-origin: center;
+    }
+
+    .sage-right .sage-img {
+      margin-left: -100%;
+    }
+
+    .center-gold-seam {
+      position: absolute;
+      top: 9.2%;
+      bottom: 8.5%;
+      left: 50%;
+      width: 3.5px;
+      transform: translateX(-50%);
+      z-index: 24;
+      background: linear-gradient(90deg, #7d5f2b, #f0d599, #7d5f2b);
+      box-shadow:
+        0 0 8px rgba(0, 0, 0, 0.48),
+        2px 0 7px rgba(15, 22, 16, 0.45),
+        -2px 0 7px rgba(15, 22, 16, 0.45);
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .open-plaque-btn {
+      position: absolute;
+      top: 47.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 30;
+      width: 255px;
+      height: 295px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.25s ease, opacity 0.4s ease;
+      overflow: visible;
+      filter: drop-shadow(0 14px 22px rgba(14, 21, 15, 0.42));
+    }
+
+    .open-plaque-btn:hover {
+      transform: translate(-50%, -50%) scale(1.03);
+    }
+
+    .open-plaque-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .stage-shell.opened .sage-left {
+      transform: translateX(-100%);
+    }
+
+    .stage-shell.opened .sage-right {
+      transform: translateX(100%);
+    }
+
+    .stage-shell.opened .center-gold-seam,
+    .stage-shell.opened .open-plaque-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ================= SECOND SCREEN: EVENT DETAILS & GRAPHICS ================= */
+    .ceremony-sheet {
+      position: relative;
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      background: linear-gradient(180deg, #efe6d3 0%, #e4d6b9 100%);
+      padding: 52px 22px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .corner-botanical {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      color: #6b7d68;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .corner-tl {
+      top: -10px;
+      left: -10px;
+      animation: leafDriftTL 9s ease-in-out infinite;
+    }
+
+    .corner-br {
+      bottom: -10px;
+      right: -10px;
+      transform: rotate(180deg);
+      animation: leafDriftBR 9s ease-in-out infinite;
+    }
+
+    @keyframes leafDriftTL {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(3px, 4px) rotate(1.8deg); }
+    }
+
+    @keyframes leafDriftBR {
+      0%, 100% { transform: rotate(180deg) translate(0, 0); }
+      50% { transform: rotate(181.8deg) translate(3px, 4px); }
+    }
+
+    .sheet-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s var(--ease-reveal), transform 0.8s var(--ease-reveal);
+    }
+
+    .ceremony-sheet.is-visible .sheet-header {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.06s;
+    }
+
+    .ceremony-sheet.is-visible .details-card {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.18s;
+    }
+
+    .ceremony-sheet.is-visible .closing-blessing {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.3s;
+    }
+
+    .sheet-header {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sheet-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #7d6028;
+    }
+
+    .sheet-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .details-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(253, 249, 240, 0.92);
+      border: 1px solid rgba(166, 130, 59, 0.45);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 14px 34px rgba(44, 58, 45, 0.08);
+      display: grid;
+      gap: 14px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding-bottom: 13px;
+      border-bottom: 1px dashed rgba(166, 130, 59, 0.35);
+    }
+
+    .detail-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f3ead6, #e6d7b8);
+      border: 1px solid rgba(166, 130, 59, 0.45);
+      color: #7d6028;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .detail-content {
+      flex: 1;
+    }
+
+    .detail-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7d6028;
+      margin-bottom: 2px;
+    }
+
+    .detail-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .detail-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    .map-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(93, 116, 93, 0.12);
+      border: 1px solid rgba(93, 116, 93, 0.3);
+      color: #364737;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .map-pill:hover {
+      background: rgba(93, 116, 93, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .closing-blessing {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      background: rgba(253, 249, 240, 0.72);
+      border: 1px solid rgba(166, 130, 59, 0.34);
+      border-radius: 18px;
+      padding: 16px 18px;
+      max-width: 100%;
+    }
+
+    .closing-flourish {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 140px;
+      margin: 0 auto 10px;
+    }
+
+    .closing-flourish::before,
+    .closing-flourish::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .closing-flourish span {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .closing-text {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: normal;
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.58;
+      letter-spacing: 0.01em;
+      color: #2f3e30;
+      max-width: 315px;
+      margin: 0 auto;
+    }
+
+    .closing-names {
+      font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6f5422;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .corner-tl,
+      .corner-br {
+        animation: none;
+      }
+
+      .sheet-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-controls">
+    <button class="round-btn" id="audioBtn" type="button" aria-label="Toggle sound" title="Sound">
+      <svg id="audioIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+    <button class="round-btn" id="resetBtn" type="button" aria-label="Close invitation" title="Replay">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="stage-shell" id="stageShell">
+    <section class="hero-screen" id="heroScreen">
+      <!-- 1. 3D COURTYARD BACKDROP -->
+      <div class="courtyard-layer">
+        <img
+          class="courtyard-img"
+          src="assets/08e02f36.jpeg"
+          alt="3D woven cream courtyard with tiered stone fountain, rose urns, and cypress trees"
+        />
+      </div>
+
+      <!-- INVITATION COPY -->
+      <div class="invitation-copy">
+        <img
+          class="bismillah-img"
+          src="assets/bismillah.png"
+          alt="Bismillah al-Rahman al-Rahim"
+        />
+
+        <div class="arabic-ayah-wrap">
+          <div class="arabic-ayah" lang="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
+          <p class="ayah-translation">&ldquo;And We Created You In Pairs&rdquo;</p>
+          <div class="ayah-ref">Al Qur&rsquo;an 78:8</div>
+        </div>
+
+        <div class="celebration-heading">A Celebration of Love &amp; Togetherness</div>
+
+        <p class="message-block">
+          Please join us for an evening of love, joy, and togetherness, followed by dinner.
+        </p>
+
+        <div class="ornate-rule" aria-hidden="true">
+          <span class="ornate-diamond"></span>
+        </div>
+
+        <div class="couple-block">
+          <span class="couple-first">Dr. Rabia Majeed</span>
+          <span class="couple-and">&amp;</span>
+          <span class="couple-second">Dr. Ali Raza</span>
+        </div>
+      </div>
+
+      <button class="scroll-prompt" id="scrollDownBtn" type="button" aria-label="Scroll to event details">
+        <span>SCROLL FOR DETAILS</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+
+      <!-- 2. 3D PARTING CREAM DRAPERY CURTAINS -->
+      <div class="drapes-layer" aria-hidden="true">
+        <div class="drape-half drape-left">
+          <img class="drape-img" src="assets/727b87f2.jpeg" alt="" />
+        </div>
+        <div class="drape-half drape-right">
+          <img class="drape-img" src="assets/727b87f2.jpeg" alt="" />
+        </div>
+      </div>
+
+      <!-- 3. 3D SAGE BOTANICAL DOOR & PNG PLAQUE -->
+      <div class="sage-cover-layer" aria-hidden="true">
+        <div class="sage-half sage-left">
+          <img class="sage-img" src="assets/7f27d76f.jpeg" alt="" />
+        </div>
+        <div class="sage-half sage-right">
+          <img class="sage-img" src="assets/7f27d76f.jpeg" alt="" />
+        </div>
+      </div>
+
+      <div class="center-gold-seam" aria-hidden="true"></div>
+
+      <button class="open-plaque-btn" id="openPlaqueBtn" type="button" aria-label="Tap to open">
+        <img src="assets/a83d381f.png" alt="TAP TO OPEN" />
+      </button>
+    </section>
+
+    <!-- SECOND SCREEN: EVENT DETAILS -->
+    <section class="ceremony-sheet" id="ceremonySheet">
+      <!-- Decorative Corner Botanicals -->
+      <svg class="corner-botanical corner-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M12 108C18 65 45 32 105 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M28 76C18 66 18 52 28 44C36 54 36 66 28 76Z" fill="currentColor"/>
+        <path d="M52 52C42 42 44 28 56 22C62 34 60 46 52 52Z" fill="currentColor"/>
+        <path d="M78 32C70 22 74 10 86 8C90 18 86 28 78 32Z" fill="currentColor"/>
+        <path d="M36 82C48 86 60 80 64 70C52 68 42 74 36 82Z" fill="currentColor"/>
+        <path d="M62 58C74 62 86 56 90 46C78 44 68 50 62 58Z" fill="currentColor"/>
+      </svg>
+
+      <svg class="corner-botanical corner-br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M12 108C18 65 45 32 105 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M28 76C18 66 18 52 28 44C36 54 36 66 28 76Z" fill="currentColor"/>
+        <path d="M52 52C42 42 44 28 56 22C62 34 60 46 52 52Z" fill="currentColor"/>
+        <path d="M78 32C70 22 74 10 86 8C90 18 86 28 78 32Z" fill="currentColor"/>
+        <path d="M36 82C48 86 60 80 64 70C52 68 42 74 36 82Z" fill="currentColor"/>
+        <path d="M62 58C74 62 86 56 90 46C78 44 68 50 62 58Z" fill="currentColor"/>
+      </svg>
+
+      <header class="sheet-header sheet-reveal">
+        <div class="sheet-kicker">A Celebration of Love &amp; Togetherness</div>
+        <h2 class="sheet-title">Event Details</h2>
+      </header>
+
+      <div class="details-card sheet-reveal">
+        <!-- Date -->
+        <div class="detail-row">
+          <div class="detail-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div class="detail-content">
+            <div class="detail-label">Date</div>
+            <div class="detail-main">Saturday, Jan 02, 2027</div>
+          </div>
+        </div>
+
+        <!-- Time -->
+        <div class="detail-row">
+          <div class="detail-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="detail-content">
+            <div class="detail-label">Time</div>
+            <div class="detail-main">6PM to 8PM</div>
+            <div class="detail-sub">Followed by Dinner</div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="detail-row">
+          <div class="detail-badge" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div class="detail-content">
+            <div class="detail-label">Location</div>
+            <div class="detail-main">Koru Restaurant</div>
+            <div class="detail-sub">22/B Zahoor Elahi Rd, Block B Gulberg 2, Lahore, 54000, Pakistan</div>
+            <a
+              class="map-pill"
+              href="https://maps.app.goo.gl/YfEXXWJcdssF6MtR7"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing-blessing sheet-reveal">
+        <div class="closing-flourish" aria-hidden="true">
+          <span></span>
+        </div>
+        <p class="closing-text">
+          We look forward to celebrating this beautiful milestone surrounded by the love and dua of our family and friends.
+        </p>
+        <div class="closing-names">Dr. Rabia Majeed &amp; Dr. Ali Raza</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const stageShell = document.getElementById('stageShell');
+    const openPlaqueBtn = document.getElementById('openPlaqueBtn');
+    const scrollDownBtn = document.getElementById('scrollDownBtn');
+    const ceremonySheet = document.getElementById('ceremonySheet');
+    const resetBtn = document.getElementById('resetBtn');
+    const audioBtn = document.getElementById('audioBtn');
+    const audioIcon = document.getElementById('audioIcon');
+
+    let audioOn = false;
+    let ctx = null;
+
+    function updateAudioIcon() {
+      audioIcon.innerHTML = audioOn
+        ? '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
+        : '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+    }
+
+    function playChime() {
+      if (!audioOn) return;
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        const t = ctx.currentTime;
+        [587.33, 739.99, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t + i * 0.11);
+          gain.gain.setValueAtTime(0.0001, t + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.04, t + i * 0.11 + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.11 + 1.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t + i * 0.11);
+          osc.stop(t + i * 0.11 + 1.35);
+        });
+      } catch (_) {}
+    }
+
+    if ('IntersectionObserver' in window) {
+      const sheetObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              ceremonySheet.classList.add('is-visible');
+            }
+          });
+        },
+        { root: stageShell, threshold: 0.25 }
+      );
+      sheetObserver.observe(ceremonySheet);
+    } else {
+      ceremonySheet.classList.add('is-visible');
+    }
+
+    openPlaqueBtn.addEventListener('click', () => {
+      stageShell.classList.add('opened');
+      playChime();
+    });
+
+    scrollDownBtn.addEventListener('click', () => {
+      ceremonySheet.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      stageShell.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        stageShell.classList.remove('opened');
+        ceremonySheet.classList.remove('is-visible');
+      }, 250);
+    });
+
+    audioBtn.addEventListener('click', () => {
+      audioOn = !audioOn;
+      updateAudioIcon();
+      if (audioOn) playChime();
+    });
+  </script>
+</body>
+</html>
