@@ -449,48 +449,12 @@
     .corner-tl {
       top: -10px;
       left: -10px;
-      animation: leafDriftTL 9s ease-in-out infinite;
     }
 
     .corner-br {
       bottom: -10px;
       right: -10px;
       transform: rotate(180deg);
-      animation: leafDriftBR 9s ease-in-out infinite;
-    }
-
-    @keyframes leafDriftTL {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(3px, 4px) rotate(1.8deg); }
-    }
-
-    @keyframes leafDriftBR {
-      0%, 100% { transform: rotate(180deg) translate(0, 0); }
-      50% { transform: rotate(181.8deg) translate(3px, 4px); }
-    }
-
-    .sheet-reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.8s var(--ease-reveal), transform 0.8s var(--ease-reveal);
-    }
-
-    .ceremony-sheet.is-visible .sheet-header {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 0.06s;
-    }
-
-    .ceremony-sheet.is-visible .details-card {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 0.18s;
-    }
-
-    .ceremony-sheet.is-visible .closing-blessing {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 0.3s;
     }
 
     .sheet-header {
@@ -598,12 +562,11 @@
       font-size: 11.5px;
       font-weight: 600;
       text-decoration: none;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease;
     }
 
     .map-pill:hover {
       background: rgba(93, 116, 93, 0.2);
-      transform: translateY(-1px);
     }
 
     .closing-blessing {
@@ -663,28 +626,17 @@
       margin-top: 12px;
       line-height: 1.4;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .corner-tl,
-      .corner-br {
-        animation: none;
-      }
-
-      .sheet-reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-    }
   </style>
 </head>
 <body>
+  <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
+
   <div class="top-controls">
     <button class="round-btn" id="audioBtn" type="button" aria-label="Toggle sound" title="Sound">
       <svg id="audioIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
       </svg>
     </button>
     <button class="round-btn" id="resetBtn" type="button" aria-label="Close invitation" title="Replay">
@@ -792,12 +744,12 @@
         <path d="M62 58C74 62 86 56 90 46C78 44 68 50 62 58Z" fill="currentColor"/>
       </svg>
 
-      <header class="sheet-header sheet-reveal">
+      <header class="sheet-header">
         <div class="sheet-kicker">A Celebration of Love &amp; Togetherness</div>
         <h2 class="sheet-title">Event Details</h2>
       </header>
 
-      <div class="details-card sheet-reveal">
+      <div class="details-card">
         <!-- Date -->
         <div class="detail-row">
           <div class="detail-badge" aria-hidden="true">
@@ -856,7 +808,7 @@
         </div>
       </div>
 
-      <div class="closing-blessing sheet-reveal">
+      <div class="closing-blessing">
         <div class="closing-flourish" aria-hidden="true">
           <span></span>
         </div>
@@ -876,9 +828,9 @@
     const resetBtn = document.getElementById('resetBtn');
     const audioBtn = document.getElementById('audioBtn');
     const audioIcon = document.getElementById('audioIcon');
+    const bgMusic = document.getElementById('bgMusic');
 
-    let audioOn = false;
-    let ctx = null;
+    let audioOn = true;
 
     function updateAudioIcon() {
       audioIcon.innerHTML = audioOn
@@ -886,64 +838,40 @@
         : '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
     }
 
-    function playChime() {
-      if (!audioOn) return;
-      try {
-        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-        const t = ctx.currentTime;
-        [587.33, 739.99, 880].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, t + i * 0.11);
-          gain.gain.setValueAtTime(0.0001, t + i * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.04, t + i * 0.11 + 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.11 + 1.3);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t + i * 0.11);
-          osc.stop(t + i * 0.11 + 1.35);
-        });
-      } catch (_) {}
+    function syncMusic() {
+      if (!bgMusic) return;
+      if (audioOn) {
+        bgMusic.volume = 0.45;
+        bgMusic.play().catch(() => {});
+      } else {
+        bgMusic.pause();
+      }
     }
 
-    if ('IntersectionObserver' in window) {
-      const sheetObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              ceremonySheet.classList.add('is-visible');
-            }
-          });
-        },
-        { root: stageShell, threshold: 0.25 }
-      );
-      sheetObserver.observe(ceremonySheet);
-    } else {
-      ceremonySheet.classList.add('is-visible');
-    }
+    updateAudioIcon();
+    syncMusic();
 
     openPlaqueBtn.addEventListener('click', () => {
       stageShell.classList.add('opened');
-      playChime();
+      syncMusic();
     });
 
     scrollDownBtn.addEventListener('click', () => {
       ceremonySheet.scrollIntoView({ behavior: 'smooth' });
+      syncMusic();
     });
 
     resetBtn.addEventListener('click', () => {
       stageShell.scrollTo({ top: 0, behavior: 'smooth' });
       setTimeout(() => {
         stageShell.classList.remove('opened');
-        ceremonySheet.classList.remove('is-visible');
       }, 250);
     });
 
     audioBtn.addEventListener('click', () => {
       audioOn = !audioOn;
       updateAudioIcon();
-      if (audioOn) playChime();
+      syncMusic();
     });
   </script>
 </body>
