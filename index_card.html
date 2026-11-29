@@ -113,63 +113,6 @@
       display: block;
     }
 
-    /* Sparse falling white petals */
-    .petal-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 14;
-      pointer-events: none;
-      overflow: hidden;
-      opacity: 0;
-      transition: opacity 1.1s ease 0.75s;
-    }
-
-    .stage-shell.opened .petal-layer {
-      opacity: 1;
-    }
-
-    .petal {
-      position: absolute;
-      top: -24px;
-      width: 10px;
-      height: 7px;
-      border-radius: 65% 35% 65% 35% / 70% 30% 70% 30%;
-      background: radial-gradient(circle at 35% 30%, #ffffff 0%, rgba(252, 248, 240, 0.84) 72%, rgba(235, 224, 202, 0.55) 100%);
-      box-shadow: 0 2px 6px rgba(36, 51, 38, 0.08);
-      animation: petalFall linear infinite;
-    }
-
-    .petal:nth-child(1) { left: 9%;  width: 9px;  height: 6px;  animation-duration: 12.5s; animation-delay: -2s; }
-    .petal:nth-child(2) { left: 21%; width: 11px; height: 7px;  animation-duration: 14.8s; animation-delay: -8s; }
-    .petal:nth-child(3) { left: 34%; width: 8px;  height: 6px;  animation-duration: 11.4s; animation-delay: -5s; }
-    .petal:nth-child(4) { left: 48%; width: 10px; height: 7px;  animation-duration: 15.5s; animation-delay: -11s; }
-    .petal:nth-child(5) { left: 61%; width: 9px;  height: 6px;  animation-duration: 13.2s; animation-delay: -3.5s; }
-    .petal:nth-child(6) { left: 73%; width: 11px; height: 7px;  animation-duration: 14.2s; animation-delay: -9.5s; }
-    .petal:nth-child(7) { left: 84%; width: 8px;  height: 5.5px; animation-duration: 12s;  animation-delay: -6.5s; }
-    .petal:nth-child(8) { left: 92%; width: 9.5px; height: 6.5px; animation-duration: 16s; animation-delay: -13s; }
-    .petal:nth-child(9) { left: 42%; width: 8.5px; height: 6px;  animation-duration: 13.8s; animation-delay: -1s; }
-
-    @keyframes petalFall {
-      0% {
-        transform: translate3d(0, -16px, 0) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.78;
-      }
-      50% {
-        transform: translate3d(18px, 48dvh, 0) rotate(145deg);
-        opacity: 0.72;
-      }
-      88% {
-        opacity: 0.65;
-      }
-      100% {
-        transform: translate3d(-14px, 98dvh, 0) rotate(290deg);
-        opacity: 0;
-      }
-    }
-
     .invitation-copy {
       position: relative;
       z-index: 12;
@@ -718,19 +661,6 @@
         />
       </div>
 
-      <!-- SPARSE FALLING WHITE PETALS -->
-      <div class="petal-layer" aria-hidden="true">
-        <span class="petal"></span>
-        <span class="petal"></span>
-        <span class="petal"></span>
-        <span class="petal"></span>
-        <span class="petal"></span>
-        <span class="petal"></span>
-        <span class="petal"></span>
-        <span class="petal"></span>
-        <span class="petal"></span>
-      </div>
-
       <!-- INVITATION COPY -->
       <div class="invitation-copy">
         <img
@@ -913,7 +843,7 @@
     function syncMusic() {
       if (!bgMusic) return;
       if (audioOn) {
-        bgMusic.volume = 0.45;
+        bgMusic.volume = 0.7;
         bgMusic.play().catch(() => {});
       } else {
         bgMusic.pause();
