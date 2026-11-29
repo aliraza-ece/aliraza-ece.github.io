@@ -226,6 +226,10 @@
       font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
       color: #243326;
       text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
     }
 
     .couple-first,
@@ -234,23 +238,22 @@
       font-size: clamp(18px, 4.6vw, 21.5px);
       font-weight: 400;
       letter-spacing: 0.13em;
-      line-height: 1.16;
-    }
-
-    .couple-second {
-      transform: translateY(-3px);
+      line-height: 1.12;
     }
 
     .couple-and {
       display: block;
+      width: 100%;
+      text-align: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(15px, 3.9vw, 18px);
       font-weight: 400;
       letter-spacing: 0.04em;
       color: #4f5e50;
-      line-height: 1;
-      margin: 1px 0 0;
+      line-height: 0.9;
+      margin: 0;
       text-transform: none;
+      transform: translateX(2px);
     }
 
     .scroll-prompt {
