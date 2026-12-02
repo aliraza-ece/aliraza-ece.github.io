@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dr. Rabia Majeed &amp; Dr. Ali Raza — A Celebration of Love &amp; Togetherness</title>
+  <title>Invitation from Dr. Rabia &amp; Dr. Ali</title>
 
   <!-- Open Graph / WhatsApp Link Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dr. Rabia Majeed &amp; Dr. Ali Raza — Engagement Invitation" />
-  <meta property="og:description" content="Saturday, Jan 02, 2027 • 6PM to 8PM at Koru Restaurant, Lahore. Tap to open your invitation." />
-  <meta property="og:url" content="https://aliraza-ece.github.io/index.html" />
+  <meta property="og:title" content="Invitation from Dr. Rabia &amp; Dr. Ali" />
+  <meta property="og:description" content="With joy and gratitude, we invite you to share in a special moment. Tap to open your invitation." />
+  <meta property="og:url" content="https://aliraza-ece.github.io/index_card.html" />
   <meta property="og:image" content="https://aliraza-ece.github.io/assets/thumbnail.jpg" />
   <meta property="og:image:secure_url" content="https://aliraza-ece.github.io/assets/thumbnail.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -18,8 +18,8 @@
 
   <!-- Twitter / Fallback Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. Rabia Majeed &amp; Dr. Ali Raza — Engagement Invitation" />
-  <meta name="twitter:description" content="Saturday, Jan 02, 2027 • 6PM to 8PM at Koru Restaurant, Lahore." />
+  <meta name="twitter:title" content="Invitation from Dr. Rabia &amp; Dr. Ali" />
+  <meta name="twitter:description" content="With joy and gratitude, we invite you to share in a special moment. Tap to open your invitation." />
   <meta name="twitter:image" content="https://aliraza-ece.github.io/assets/thumbnail.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -945,7 +945,9 @@
       }
     }
 
-    window.addEventListener('load', hidePreloader);
+    window.addEventListener('load', () => {
+      setTimeout(hidePreloader, 1000);
+    });
     setTimeout(hidePreloader, 6000);
 
     let audioOn = true;
