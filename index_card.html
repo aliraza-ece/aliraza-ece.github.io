@@ -192,16 +192,63 @@
       background: rgba(62, 78, 63, 0.92);
     }
 
+    #audioCue {
+      display: inline-grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .mute-icon {
+      display: block;
+      transform: translateX(1.5px);
+    }
+
     .round-btn.is-playing {
-      border-color: rgba(223, 190, 120, 0.85);
-      box-shadow: 0 0 0 0 rgba(223, 190, 120, 0.55);
+      background: rgba(54, 67, 50, 0.88);
+      border-color: rgba(223, 190, 120, 0.95);
+      color: #f6dca3;
+      box-shadow: 0 0 0 0 rgba(223, 190, 120, 0.6);
       animation: audioPulse 2s infinite;
     }
 
     @keyframes audioPulse {
-      0% { box-shadow: 0 0 0 0 rgba(223, 190, 120, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(223, 190, 120, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(223, 190, 120, 0.6); }
+      70% { box-shadow: 0 0 0 8px rgba(223, 190, 120, 0); }
       100% { box-shadow: 0 0 0 0 rgba(223, 190, 120, 0); }
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2.2px;
+      height: 14px;
+      width: 16px;
+    }
+
+    .eq-bar {
+      width: 2.8px;
+      height: 5px;
+      border-radius: 999px;
+      background: currentColor;
+      will-change: height;
+      animation: eqBounce 0.85s ease-in-out infinite;
+    }
+
+    .eq-bar:nth-child(2) {
+      height: 12px;
+      animation-delay: 0.18s;
+    }
+
+    .eq-bar:nth-child(3) {
+      height: 8px;
+      animation-delay: 0.36s;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
     }
 
     /* ================= LAYER 1: 3D COURTYARD BACKDROP & TEXT ================= */
@@ -231,6 +278,7 @@
       text-align: center;
       opacity: 0;
       transform: translateY(16px);
+      will-change: transform, opacity;
       transition: opacity 1s var(--ease-reveal) 0.55s, transform 1s var(--ease-reveal) 0.55s;
       pointer-events: none;
     }
@@ -416,6 +464,7 @@
       width: 50%;
       height: 100%;
       overflow: hidden;
+      will-change: transform, opacity;
       transition: transform 1.3s var(--ease-drape) 0.2s, opacity 0.9s ease 0.35s;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.24));
     }
@@ -456,6 +505,7 @@
       width: 50%;
       height: 100%;
       overflow: hidden;
+      will-change: transform;
       transition: transform 1.15s var(--ease-door);
     }
 
@@ -768,11 +818,7 @@
 
   <div class="top-controls">
     <button class="round-btn" id="audioBtn" type="button" aria-label="Toggle sound" title="Sound">
-      <svg id="audioIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
+      <span id="audioCue" aria-hidden="true"></span>
     </button>
     <button class="round-btn" id="resetBtn" type="button" aria-label="Close invitation" title="Replay">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -997,7 +1043,7 @@
     const ceremonySheet = document.getElementById('ceremonySheet');
     const resetBtn = document.getElementById('resetBtn');
     const audioBtn = document.getElementById('audioBtn');
-    const audioIcon = document.getElementById('audioIcon');
+    const audioCue = document.getElementById('audioCue');
     const bgMusic = document.getElementById('bgMusic');
 
     function hidePreloader() {
@@ -1013,9 +1059,10 @@
 
     let audioOn = true;
     let isResetting = false;
+    let lastPlayingState = null;
 
     function isAudioActuallyPlaying() {
-      return Boolean(bgMusic && audioOn && !bgMusic.paused && bgMusic.currentTime > 0);
+      return Boolean(bgMusic && audioOn && !bgMusic.paused && !bgMusic.ended);
     }
 
     function updateAudioCue() {
@@ -1026,9 +1073,12 @@
         ? (playing ? 'Sound on (tap to mute)' : 'Sound enabled (tap or open to play)')
         : 'Sound muted (tap to unmute)';
 
-      audioIcon.innerHTML = playing
-        ? '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
-        : '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      if (playing !== lastPlayingState) {
+        lastPlayingState = playing;
+        audioCue.innerHTML = playing
+          ? '<span class="eq-bars"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>'
+          : '<svg class="mute-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+      }
     }
 
     function syncMusic() {
@@ -1051,6 +1101,11 @@
       bgMusic.addEventListener('play', updateAudioCue);
       bgMusic.addEventListener('playing', updateAudioCue);
       bgMusic.addEventListener('pause', updateAudioCue);
+      bgMusic.addEventListener('ended', updateAudioCue);
+      bgMusic.addEventListener('canplay', () => {
+        if (audioOn && bgMusic.paused) syncMusic();
+        updateAudioCue();
+      });
     }
 
     updateAudioCue();
