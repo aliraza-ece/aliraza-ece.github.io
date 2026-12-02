@@ -1013,7 +1013,7 @@
 
               <a
                 class="icon-pill"
-                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Celebration:+Dr.+Rabia+Majeed+%26+Dr.+Ali+Raza&dates=20270102T130000Z/20270102T150000Z&details=Evening+of+love,+joy,+and+togetherness+as+we+exchange+rings+followed+by+dinner.&location=Koru+Restaurant,+22/B+Zahoor+Elahi+Rd,+Block+B+Gulberg+2,+Lahore,+54000,+Pakistan"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Celebration:+Dr.+Rabia+Majeed+%26+Dr.+Ali+Raza&dates=20270102T130000Z/20270102T150000Z&details=Dr.+Rabia+and+Dr.+Ali+invite+you+to+celebrate+this+special+evening+with+us.&location=Koru+Restaurant,+22/B+Zahoor+Elahi+Rd,+Block+B+Gulberg+2,+Lahore,+54000,+Pakistan"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Add to Google Calendar"
@@ -1171,6 +1171,7 @@
 
     openPlaqueBtn.addEventListener('click', () => {
       isResetting = false;
+      stageShell.classList.remove('opened');
       stageShell.classList.add('opened');
       syncMusic();
     });
@@ -1268,7 +1269,7 @@
           'DTSTART:20270102T130000Z',
           'DTEND:20270102T150000Z',
           'SUMMARY:Celebration: Dr. Rabia Majeed & Dr. Ali Raza',
-          'DESCRIPTION:Evening of love, joy, and togetherness as we exchange rings followed by dinner.',
+          'DESCRIPTION:Dr. Rabia and Dr. Ali invite you to celebrate this special evening with us.',
           'LOCATION:Koru Restaurant, 22/B Zahoor Elahi Rd, Block B Gulberg 2, Lahore, 54000, Pakistan',
           'END:VEVENT',
           'END:VCALENDAR'
