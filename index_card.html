@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Invitation from Dr. Rabia &amp; Dr. Ali</title>
 
   <!-- Open Graph / WhatsApp Link Preview -->
@@ -173,6 +173,7 @@
     }
 
     .round-btn {
+      position: relative;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -183,12 +184,24 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .round-btn:hover {
       transform: scale(1.06);
       background: rgba(62, 78, 63, 0.92);
+    }
+
+    .round-btn.is-playing {
+      border-color: rgba(223, 190, 120, 0.85);
+      box-shadow: 0 0 0 0 rgba(223, 190, 120, 0.55);
+      animation: audioPulse 2s infinite;
+    }
+
+    @keyframes audioPulse {
+      0% { box-shadow: 0 0 0 0 rgba(223, 190, 120, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(223, 190, 120, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(223, 190, 120, 0); }
     }
 
     /* ================= LAYER 1: 3D COURTYARD BACKDROP & TEXT ================= */
@@ -651,7 +664,7 @@
       margin-top: 3px;
     }
 
-    .map-pill {
+    .action-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -668,7 +681,7 @@
       transition: background 0.2s ease;
     }
 
-    .map-pill:hover {
+    .action-pill:hover {
       background: rgba(93, 116, 93, 0.2);
     }
 
@@ -744,8 +757,8 @@
     <button class="round-btn" id="audioBtn" type="button" aria-label="Toggle sound" title="Sound">
       <svg id="audioIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
       </svg>
     </button>
     <button class="round-btn" id="resetBtn" type="button" aria-label="Close invitation" title="Replay">
@@ -872,6 +885,19 @@
           <div class="detail-content">
             <div class="detail-label">Date</div>
             <div class="detail-main">Saturday, Jan 02, 2027</div>
+            <a
+              class="action-pill"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Celebration:+Dr.+Rabia+Majeed+%26+Dr.+Ali+Raza&dates=20270102T130000Z/20270102T150000Z&details=Evening+of+love,+joy,+and+togetherness+as+we+exchange+rings+followed+by+dinner.&location=Koru+Restaurant,+22/B+Zahoor+Elahi+Rd,+Block+B+Gulberg+2,+Lahore,+54000,+Pakistan"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="12" y1="9" x2="12" y2="17"></line>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+              </svg>
+              <span>Add to Calendar</span>
+            </a>
           </div>
         </div>
 
@@ -902,7 +928,7 @@
             <div class="detail-main">Koru Restaurant</div>
             <div class="detail-sub">22/B Zahoor Elahi Rd, Block B Gulberg 2, Lahore, 54000, Pakistan</div>
             <a
-              class="map-pill"
+              class="action-pill"
               href="https://maps.app.goo.gl/YfEXXWJcdssF6MtR7"
               target="_blank"
               rel="noopener noreferrer"
@@ -951,9 +977,21 @@
     setTimeout(hidePreloader, 6000);
 
     let audioOn = true;
+    let isResetting = false;
 
-    function updateAudioIcon() {
-      audioIcon.innerHTML = audioOn
+    function isAudioActuallyPlaying() {
+      return Boolean(bgMusic && audioOn && !bgMusic.paused && bgMusic.currentTime > 0);
+    }
+
+    function updateAudioCue() {
+      const playing = isAudioActuallyPlaying();
+      audioBtn.classList.toggle('is-playing', playing);
+      audioBtn.setAttribute('aria-pressed', String(audioOn));
+      audioBtn.title = audioOn
+        ? (playing ? 'Sound on (tap to mute)' : 'Sound enabled (tap or open to play)')
+        : 'Sound muted (tap to unmute)';
+
+      audioIcon.innerHTML = playing
         ? '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
         : '<path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
     }
@@ -962,16 +1000,29 @@
       if (!bgMusic) return;
       if (audioOn) {
         bgMusic.volume = 0.7;
-        bgMusic.play().catch(() => {});
+        const playPromise = bgMusic.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(updateAudioCue).catch(updateAudioCue);
+        } else {
+          updateAudioCue();
+        }
       } else {
         bgMusic.pause();
+        updateAudioCue();
       }
     }
 
-    updateAudioIcon();
+    if (bgMusic) {
+      bgMusic.addEventListener('play', updateAudioCue);
+      bgMusic.addEventListener('playing', updateAudioCue);
+      bgMusic.addEventListener('pause', updateAudioCue);
+    }
+
+    updateAudioCue();
     syncMusic();
 
     openPlaqueBtn.addEventListener('click', () => {
+      isResetting = false;
       stageShell.classList.add('opened');
       syncMusic();
     });
@@ -981,16 +1032,41 @@
       syncMusic();
     });
 
+    function closeDoorsAfterScroll() {
+      if (!isResetting) return;
+      isResetting = false;
+      stageShell.classList.remove('opened');
+    }
+
     resetBtn.addEventListener('click', () => {
+      isResetting = true;
+      if (stageShell.scrollTop <= 2) {
+        closeDoorsAfterScroll();
+        return;
+      }
+
+      let settled = false;
+      const finishClose = () => {
+        if (settled) return;
+        settled = true;
+        stageShell.removeEventListener('scrollend', onScrollEnd);
+        clearTimeout(fallbackTimer);
+        closeDoorsAfterScroll();
+      };
+
+      const onScrollEnd = () => {
+        if (stageShell.scrollTop <= 4) {
+          finishClose();
+        }
+      };
+
+      const fallbackTimer = setTimeout(finishClose, 750);
+      stageShell.addEventListener('scrollend', onScrollEnd, { once: true });
       stageShell.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => {
-        stageShell.classList.remove('opened');
-      }, 250);
     });
 
     audioBtn.addEventListener('click', () => {
       audioOn = !audioOn;
-      updateAudioIcon();
       syncMusic();
     });
   </script>
