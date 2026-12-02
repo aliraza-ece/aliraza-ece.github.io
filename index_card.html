@@ -519,6 +519,7 @@
       display: block;
       transform: scale(1.09);
       transform-origin: center;
+      filter: brightness(0.92) contrast(1.06) saturate(1.12);
     }
 
     .sage-right .sage-img {
@@ -568,6 +569,7 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      filter: sepia(0.14) saturate(1.12) brightness(0.98) contrast(1.04);
     }
 
     .stage-shell.opened .sage-left {
@@ -1104,16 +1106,66 @@
     const bgMusic = document.getElementById('bgMusic');
     const countdownText = document.getElementById('countdownText');
 
+    let preloaderDismissed = false;
+
     function hidePreloader() {
+      if (preloaderDismissed) return;
+      preloaderDismissed = true;
       if (preloader && !preloader.classList.contains('hidden')) {
         preloader.classList.add('hidden');
       }
     }
 
-    window.addEventListener('load', () => {
-      setTimeout(hidePreloader, 1000);
+    function waitForImageReady(img) {
+      return new Promise((resolve) => {
+        if (!img) {
+          resolve();
+          return;
+        }
+
+        const finish = () => {
+          if (typeof img.decode === 'function') {
+            img.decode().then(resolve).catch(resolve);
+          } else {
+            resolve();
+          }
+        };
+
+        if (img.complete) {
+          finish();
+          return;
+        }
+
+        img.addEventListener('load', finish, { once: true });
+        img.addEventListener('error', finish, { once: true });
+      });
+    }
+
+    function waitForWindowLoad() {
+      return new Promise((resolve) => {
+        if (document.readyState === 'complete') {
+          resolve();
+          return;
+        }
+        window.addEventListener('load', resolve, { once: true });
+      });
+    }
+
+    const allImages = Array.from(document.querySelectorAll('img'));
+    const fontsReady = (document.fonts && document.fonts.ready)
+      ? document.fonts.ready.catch(() => {})
+      : Promise.resolve();
+
+    Promise.all([
+      waitForWindowLoad(),
+      fontsReady,
+      ...allImages.map(waitForImageReady)
+    ]).then(() => {
+      setTimeout(hidePreloader, 350);
     });
-    setTimeout(hidePreloader, 6000);
+
+    // Safety fallback so slow or failed connections never trap the preloader
+    setTimeout(hidePreloader, 15000);
 
     let audioOn = true;
     let isResetting = false;
