@@ -4,6 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Dr. Rabia Majeed &amp; Dr. Ali Raza — A Celebration of Love &amp; Togetherness</title>
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dr. Rabia Majeed &amp; Dr. Ali Raza — Engagement Invitation" />
+  <meta property="og:description" content="Saturday, Jan 02, 2027 • 6PM to 8PM at Koru Restaurant, Lahore. Tap to open your invitation." />
+  <meta property="og:url" content="https://aliraza-ece.github.io/index.html" />
+  <meta property="og:image" content="https://aliraza-ece.github.io/assets/thumbnail.jpg" />
+  <meta property="og:image:secure_url" content="https://aliraza-ece.github.io/assets/thumbnail.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="807" />
+  <meta property="og:image:height" content="807" />
+
+  <!-- Twitter / Fallback Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Dr. Rabia Majeed &amp; Dr. Ali Raza — Engagement Invitation" />
+  <meta name="twitter:description" content="Saturday, Jan 02, 2027 • 6PM to 8PM at Koru Restaurant, Lahore." />
+  <meta name="twitter:image" content="https://aliraza-ece.github.io/assets/thumbnail.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,12 +55,64 @@
       overflow: hidden;
     }
 
+    /* ================= PRELOADER OVERLAY ================= */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(180deg, #efe6d3 0%, #e4d6b9 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--ink);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-names {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #243326;
+    }
+
+    .preloader-ring {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(166, 130, 59, 0.25);
+      border-top-color: var(--gold);
+      animation: spinLoader 0.9s linear infinite;
+    }
+
+    .preloader-text {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #7d6028;
+    }
+
+    @keyframes spinLoader {
+      to { transform: rotate(360deg); }
+    }
+
     .stage-shell {
       position: relative;
       width: 100%;
       max-width: 430px;
       height: 100dvh;
-      max-height: 932px;
+      max-height: none;
       overflow-y: hidden;
       overflow-x: hidden;
       scroll-behavior: smooth;
@@ -63,10 +133,26 @@
     .hero-screen {
       position: relative;
       width: 100%;
-      height: 100dvh;
-      min-height: 660px;
+      height: 100%;
+      min-height: 0;
       scroll-snap-align: start;
       overflow: hidden;
+    }
+
+    @media (max-width: 599px) {
+      .hero-screen {
+        min-height: 660px;
+      }
+    }
+
+    @media (min-width: 600px) {
+      .stage-shell {
+        height: min(92dvh, 860px);
+        aspect-ratio: 9 / 19;
+        width: auto;
+        max-width: 100%;
+        border-radius: 24px;
+      }
     }
 
     /* Top-right circular audio & replay controls */
@@ -77,6 +163,13 @@
       z-index: 95;
       display: flex;
       gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .top-controls {
+        top: max(14px, calc(50% - min(46dvh, 430px) + 14px));
+        right: max(14px, calc(50% - (min(92dvh, 860px) * 9 / 38) + 14px));
+      }
     }
 
     .round-btn {
@@ -429,7 +522,7 @@
     /* ================= SECOND SCREEN: EVENT DETAILS & GRAPHICS ================= */
     .ceremony-sheet {
       position: relative;
-      min-height: 100dvh;
+      min-height: 100%;
       scroll-snap-align: start;
       background: linear-gradient(180deg, #efe6d3 0%, #e4d6b9 100%);
       padding: 52px 22px 46px;
@@ -438,6 +531,13 @@
       justify-content: center;
       gap: 18px;
       overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      .ceremony-sheet {
+        padding: 36px 20px 32px;
+        gap: 14px;
+      }
     }
 
     .corner-botanical {
@@ -632,6 +732,12 @@
   </style>
 </head>
 <body>
+  <div class="preloader" id="preloader">
+    <div class="preloader-names">Dr. Rabia &amp; Dr. Ali</div>
+    <div class="preloader-ring"></div>
+    <div class="preloader-text">Preparing Invitation...</div>
+  </div>
+
   <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
 
   <div class="top-controls">
@@ -823,6 +929,7 @@
   </div>
 
   <script>
+    const preloader = document.getElementById('preloader');
     const stageShell = document.getElementById('stageShell');
     const openPlaqueBtn = document.getElementById('openPlaqueBtn');
     const scrollDownBtn = document.getElementById('scrollDownBtn');
@@ -831,6 +938,15 @@
     const audioBtn = document.getElementById('audioBtn');
     const audioIcon = document.getElementById('audioIcon');
     const bgMusic = document.getElementById('bgMusic');
+
+    function hidePreloader() {
+      if (preloader && !preloader.classList.contains('hidden')) {
+        preloader.classList.add('hidden');
+      }
+    }
+
+    window.addEventListener('load', hidePreloader);
+    setTimeout(hidePreloader, 6000);
 
     let audioOn = true;
 
