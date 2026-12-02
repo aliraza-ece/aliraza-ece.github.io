@@ -76,13 +76,24 @@
       pointer-events: none;
     }
 
+    .preloader-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #7d6028;
+    }
+
     .preloader-names {
       font-family: 'Cinzel', serif;
       font-size: 16px;
       font-weight: 500;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #243326;
+      text-align: center;
+      padding: 0 24px;
     }
 
     .preloader-ring {
@@ -92,15 +103,6 @@
       border: 2px solid rgba(166, 130, 59, 0.25);
       border-top-color: var(--gold);
       animation: spinLoader 0.9s linear infinite;
-    }
-
-    .preloader-text {
-      font-family: 'Cinzel', serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #7d6028;
     }
 
     @keyframes spinLoader {
@@ -856,9 +858,9 @@
 </head>
 <body>
   <div class="preloader" id="preloader">
-    <div class="preloader-names">Dr. Rabia &amp; Dr. Ali</div>
+    <div class="preloader-kicker">An Invitation From</div>
+    <div class="preloader-names">Dr. Rabia Majeed &amp; Dr. Ali Raza</div>
     <div class="preloader-ring"></div>
-    <div class="preloader-text">Preparing Invitation...</div>
   </div>
 
   <audio id="bgMusic" src="assets/music.mp3" loop preload="auto"></audio>
