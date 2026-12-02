@@ -592,14 +592,14 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 18px;
+      gap: 15px;
       overflow: hidden;
     }
 
     @media (min-width: 600px) {
       .ceremony-sheet {
         padding: 36px 20px 32px;
-        gap: 14px;
+        gap: 15px;
       }
     }
 
@@ -746,6 +746,53 @@
 
     .action-pill {
       margin-top: 8px;
+    }
+
+    /* Editorial Hairline Countdown Strip */
+    .countdown-strip {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding: 0 8px;
+    }
+
+    .countdown-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 310px;
+    }
+
+    .countdown-rule::before,
+    .countdown-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(166, 130, 59, 0.5), transparent);
+    }
+
+    .countdown-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7d6028;
+    }
+
+    .countdown-value {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: #435244;
+      font-variant-numeric: tabular-nums;
     }
 
     .closing-blessing {
@@ -1023,6 +1070,14 @@
         </div>
       </div>
 
+      <!-- EDITORIAL HAIRLINE COUNTDOWN STRIP -->
+      <div class="countdown-strip" aria-live="polite">
+        <div class="countdown-rule">
+          <span class="countdown-kicker">Countdown to the Evening</span>
+        </div>
+        <div class="countdown-value" id="countdownText">Preparing...</div>
+      </div>
+
       <div class="closing-blessing">
         <div class="closing-flourish" aria-hidden="true">
           <span></span>
@@ -1045,6 +1100,7 @@
     const audioBtn = document.getElementById('audioBtn');
     const audioCue = document.getElementById('audioCue');
     const bgMusic = document.getElementById('bgMusic');
+    const countdownText = document.getElementById('countdownText');
 
     function hidePreloader() {
       if (preloader && !preloader.classList.contains('hidden')) {
@@ -1159,6 +1215,43 @@
       audioOn = !audioOn;
       syncMusic();
     });
+
+    const eventStartMs = Date.parse('2027-01-02T18:00:00+05:00');
+    const eventEndMs = Date.parse('2027-01-02T20:00:00+05:00');
+
+    function formatUnit(value, singular, plural) {
+      return `${value} ${value === 1 ? singular : plural}`;
+    }
+
+    function updateCountdown() {
+      if (!countdownText) return;
+      const now = Date.now();
+
+      if (now >= eventEndMs) {
+        countdownText.textContent = 'Celebration Concluded';
+        return;
+      }
+
+      if (now >= eventStartMs) {
+        countdownText.textContent = 'Happening Now';
+        return;
+      }
+
+      const totalMinutes = Math.floor((eventStartMs - now) / 60000);
+      const days = Math.floor(totalMinutes / 1440);
+      const hours = Math.floor((totalMinutes % 1440) / 60);
+      const minutes = totalMinutes % 60;
+
+      const parts = [];
+      if (days > 0) parts.push(formatUnit(days, 'Day', 'Days'));
+      if (hours > 0 || days > 0) parts.push(formatUnit(hours, 'Hour', 'Hours'));
+      parts.push(formatUnit(minutes, 'Minute', 'Minutes'));
+
+      countdownText.textContent = parts.join(' · ');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 30000);
 
     const iosCalBtn = document.getElementById('iosCalBtn');
     if (iosCalBtn) {
